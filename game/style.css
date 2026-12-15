@@ -1,0 +1,119 @@
+/* Postcard Twins — a warm paper-and-ink frame around two painted postcards. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, #ffe9c4 0%, transparent 60%),
+    radial-gradient(900px 700px at 105% 110%, #ffd9d2 0%, transparent 55%),
+    linear-gradient(160deg, #fdf3df, #f7e3c3 55%, #f3d9ae);
+  color: #43302a;
+  min-height: 100vh;
+}
+#app { max-width: 1240px; margin: 0 auto; padding: 14px 18px 10px; }
+
+#topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+#brand { display: flex; align-items: center; gap: 14px; }
+#stamp {
+  width: 58px; height: 58px; display: grid; place-items: center; font-size: 30px;
+  background: #fff8ea; border: 3px dashed #c96f4a; border-radius: 8px;
+  transform: rotate(-4deg); box-shadow: 0 3px 0 rgba(120, 70, 40, .25);
+}
+h1 {
+  margin: 0; font-size: 38px; letter-spacing: .5px; color: #7c3f21;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#tagline { margin: 2px 0 0; font-size: 15px; color: #8a6248; font-style: italic; }
+
+#hud { display: flex; gap: 10px; }
+.hud-box {
+  background: #fffaf0; border: 2px solid #e3c39a; border-radius: 12px;
+  padding: 6px 14px 8px; text-align: center; min-width: 92px;
+  box-shadow: 0 3px 0 rgba(120, 70, 40, .18);
+}
+.hud-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #a97c50; }
+.hud-value { display: block; font-size: 28px; font-weight: 800; line-height: 1.1; color: #5d3a22; }
+#remain-box { background: #c9502e; border-color: #a53e20; }
+#remain-box .hud-label { color: #ffd9c9; }
+#remain-box .hud-value { color: #fff; font-size: 34px; }
+
+#timebar-wrap {
+  height: 12px; margin: 12px 0 10px; border-radius: 99px;
+  background: #ecd9b8; border: 1px solid #d9ba8a; overflow: hidden;
+}
+#timebar {
+  height: 100%; width: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #e8833a, #f2b04a);
+  transition: width .25s linear;
+}
+#timebar.low { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+
+#controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
+#levels { display: flex; gap: 8px; }
+.level-btn {
+  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+  white-space: nowrap;
+  padding: 8px 14px; border-radius: 99px; border: 2px solid #d9ba8a;
+  background: #fffaf0; color: #7c5a38;
+}
+.level-btn.active { background: #2e7d6b; border-color: #226355; color: #fff; }
+.level-btn.done::after { content: " ✓"; }
+#progress { display: flex; gap: 7px; }
+.dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #c9a26b; background: #fff6e3;
+  display: grid; place-items: center; font-size: 13px; color: transparent;
+}
+.dot.found { background: #43a047; border-color: #2e7d32; color: #fff; }
+#buttons { display: flex; gap: 8px; }
+#buttons button, #overlay-btn {
+  font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  padding: 8px 16px; border-radius: 10px; border: 2px solid #b98a54;
+  background: linear-gradient(#fff6e3, #ffe9c4); color: #6b4423;
+  box-shadow: 0 3px 0 rgba(120, 70, 40, .3);
+}
+#buttons button:active, #overlay-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(120,70,40,.3); }
+#hint-btn { background: linear-gradient(#ffe082, #ffca28); border-color: #c79a12; }
+.key {
+  font-size: 11px; background: rgba(0,0,0,.12); border-radius: 4px; padding: 1px 5px;
+}
+
+#panels { position: relative; display: flex; align-items: stretch; justify-content: center; gap: 14px; }
+.panel-card {
+  margin: 0; padding: 10px 10px 6px; background: #fffdf6;
+  border: 1px solid #e0c9a2; border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(110, 65, 30, .22);
+}
+.panel-card:first-child { transform: rotate(-.5deg); }
+.panel-card:last-of-type { transform: rotate(.5deg); }
+.panel-card canvas { display: block; width: 560px; height: 440px; border-radius: 3px; cursor: crosshair; }
+.panel-card figcaption {
+  text-align: center; padding: 7px 0 3px; font-size: 15px; color: #8a6248;
+  font-family: Georgia, serif; font-style: italic;
+}
+#versus {
+  align-self: center; width: 46px; height: 46px; flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: #c9502e; color: #fff; font-weight: 800; font-size: 17px;
+  border: 3px solid #fff3e0; box-shadow: 0 4px 10px rgba(110,65,30,.35); z-index: 2;
+}
+
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(67, 48, 42, .45); border-radius: 8px; z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: #fffaf0; border: 3px dashed #c96f4a; border-radius: 16px;
+  padding: 28px 44px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+#overlay-card h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 34px; color: #7c3f21; }
+#overlay-text { margin: 0 0 18px; font-size: 17px; color: #6b4a30; }
+#overlay-btn { font-size: 18px; padding: 12px 28px; background: linear-gradient(#66bb6a, #43a047); color: #fff; border-color: #2e7d32; }
+
+#help {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 12px; font-size: 14px; color: #8a6248;
+}
+#message { font-weight: 800; color: #2e7d6b; min-width: 220px; text-align: right; }
+#message.bad { color: #c0392b; }
